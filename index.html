@@ -718,8 +718,8 @@ form.enq textarea{min-height:120px;resize:vertical}
 .igc-dots{bottom:8px;gap:4px}.igc-dots i{width:4px;height:4px}
 .cov.two .brw img{aspect-ratio:1200/444;object-fit:cover;width:100%}
 @media(max-width:800px){.igc3{gap:28px;padding-inline:52px}}
-.fback{position:fixed;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:120;background:var(--wine);color:#fff8f0;border-color:var(--wine);box-shadow:0 12px 28px -14px #2b1420aa;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
-.fback.on{opacity:1;pointer-events:auto;transform:none}.fback:hover{background:#7a2654}
+.fback{position:fixed;left:max(5vw,16px);top:calc(var(--hh,96px) + 12px);z-index:120;background:#d4f53c;color:var(--ink);border-color:var(--ink);font-weight:600;box-shadow:0 12px 28px -14px #2b1420aa;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .2s,transform .2s}
+.fback.on{opacity:1;pointer-events:auto;transform:none}.fback:hover{background:#c6ea1f}
 </style>
 
 </head>
@@ -859,7 +859,7 @@ form.enq textarea{min-height:120px;resize:vertical}
     <h1>Ad creative <span class="scr">&amp; design</span></h1>
     <p class="lede">Concepts, copy and design by me.</p>
   </div></div>
-  <div class="band" style="overflow:hidden;padding-top:40px"><div class="wrap"><div class="sttabs" id="stTabs" role="group" aria-label="Filter static ads"></div></div><div id="stRows" class="zoomable"></div><p class="hint">Hover a row to pause</p></div>
+  <div class="band" style="overflow:hidden;padding-top:40px"><div class="wrap"><div class="sttabs" id="stTabs" role="group" aria-label="Filter static ads"></div></div><div id="stRows" class="zoomable"></div><p class="hint">Hover a row to pause, or scroll sideways to see more</p></div>
 </section>
 
 <section data-page="ugc">
@@ -1092,7 +1092,7 @@ document.querySelectorAll(".igw .prev").forEach(b=>b.disabled=true);
  const tick=t=>{const dt=Math.min(t-last,60);last=t;if(!still)document.querySelectorAll('[data-page="design"].on .statics').forEach(el=>{const trk=el.firstElementChild;if(!trk)return;const half=trk.scrollWidth/2;const o=st.get(el)||{};if(o.until>t||el.matches(":hover"))return;if(!o.init){o.init=1;if(trk.classList.contains("rr"))el.scrollLeft=half;st.set(el,o)}const dur=trk.classList.contains("rr")?75000:60000;const v=half/dur*dt;if(o.pos==null||Math.abs(o.pos-el.scrollLeft)>2)o.pos=el.scrollLeft;o.pos+=trk.classList.contains("rr")?-v:v;if(o.pos>=half)o.pos-=half;if(o.pos<=0)o.pos+=half;el.scrollLeft=o.pos;st.set(el,o)});requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
 /* floating back button once the page's own back button scrolls away */
 const fb=document.createElement("button");fb.type="button";fb.className="back fback";fb.setAttribute("data-back","");fb.textContent="← Back";document.body.append(fb);
-const fbUpd=()=>{const pg=document.querySelector("main>section.on");fb.classList.toggle("on",!!pg&&pg.dataset.page!=="home"&&scrollY>420)};
+const fbUpd=()=>{const hd=document.querySelector("header.top");if(hd)document.documentElement.style.setProperty("--hh",hd.getBoundingClientRect().height+"px");const pg=document.querySelector("main>section.on");fb.classList.toggle("on",!!pg&&pg.dataset.page!=="home"&&scrollY>420)};
 addEventListener("scroll",fbUpd,{passive:true});addEventListener("hashchange",()=>setTimeout(fbUpd,50));
 $("caseLinks").innerHTML=cases.filter(c=>!c.hidden).map(c=>`<a href="#${c.id}"><small>${esc(c.tag)}</small><b>${esc(c.title)}</b></a>`).join("");
 
