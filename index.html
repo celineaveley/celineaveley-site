@@ -718,6 +718,8 @@ form.enq textarea{min-height:120px;resize:vertical}
 .igc-dots{bottom:8px;gap:4px}.igc-dots i{width:4px;height:4px}
 .cov.two .brw img{aspect-ratio:1200/444;object-fit:cover;width:100%}
 @media(max-width:800px){.igc3{gap:28px;padding-inline:52px}}
+.fback{position:fixed;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:120;background:var(--wine);color:#fff8f0;border-color:var(--wine);box-shadow:0 12px 28px -14px #2b1420aa;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.fback.on{opacity:1;pointer-events:auto;transform:none}.fback:hover{background:#7a2654}
 </style>
 
 </head>
@@ -1024,7 +1026,7 @@ const flowSvg=`<svg class="flow" viewBox="0 0 300 440" aria-hidden="true"><defs>
 const rcard=c=>`<${c.soon?'div':'a'} class="rc pl${c.soon?" soon":""}"${c.soon?'':` href="#${c.id}"`} style="--c:${c.bg};--fg:${c.fg}">${c.img?`<img src="${c.img}" alt="" style="object-position:${c.pos||"50% 50%"}">`:c.flow?flowSvg.replace('class="flow"','class="flow" style="opacity:0;transition:opacity .35s"'):""}
  <span class="top"><b>${esc(c.title)}</b>${c.soon?`<span class="soonp">Coming soon</span>`:`<span class="plus" aria-hidden="true">+</span>`}</span>
  <span class="nums">${c.nums.map(([b,t])=>`<span><b>${esc(b)}</b><span>${esc(t)}</span></span>`).join("")}</span></${c.soon?'div':'a'}>`;
-$("rrow").innerHTML=["accrue","scale-my-clinic","the-advantage","the-long-game","ai-workflows"].map(id=>rcard(cases.find(c=>c.id===id))).join("");
+$("rrow").innerHTML=["scale-my-clinic","accrue","the-advantage","the-long-game","ai-workflows"].map(id=>rcard(cases.find(c=>c.id===id))).join("");
 $("smmCases").innerHTML=["scale-my-clinic","accrue","the-advantage"].map(id=>rcard(cases.find(c=>c.id===id))).join("");
 const rrow=$("rrow"),step=()=>rrow.querySelector(".rc").getBoundingClientRect().width+16;
 $("rprev").addEventListener("click",()=>rrow.scrollBy({left:-step(),behavior:"smooth"}));
@@ -1088,6 +1090,10 @@ document.querySelectorAll(".igw .prev").forEach(b=>b.disabled=true);
  document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(".statics");if(el)hold(el)});
  document.addEventListener("touchstart",e=>{const el=e.target.closest&&e.target.closest(".statics");if(el)hold(el)},{passive:true});
  const tick=t=>{const dt=Math.min(t-last,60);last=t;if(!still)document.querySelectorAll('[data-page="design"].on .statics').forEach(el=>{const trk=el.firstElementChild;if(!trk)return;const half=trk.scrollWidth/2;const o=st.get(el)||{};if(o.until>t||el.matches(":hover"))return;if(!o.init){o.init=1;if(trk.classList.contains("rr"))el.scrollLeft=half;st.set(el,o)}const dur=trk.classList.contains("rr")?75000:60000;const v=half/dur*dt;if(o.pos==null||Math.abs(o.pos-el.scrollLeft)>2)o.pos=el.scrollLeft;o.pos+=trk.classList.contains("rr")?-v:v;if(o.pos>=half)o.pos-=half;if(o.pos<=0)o.pos+=half;el.scrollLeft=o.pos;st.set(el,o)});requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
+/* floating back button once the page's own back button scrolls away */
+const fb=document.createElement("button");fb.type="button";fb.className="back fback";fb.setAttribute("data-back","");fb.textContent="← Back";document.body.append(fb);
+const fbUpd=()=>{const pg=document.querySelector("main>section.on");fb.classList.toggle("on",!!pg&&pg.dataset.page!=="home"&&scrollY>420)};
+addEventListener("scroll",fbUpd,{passive:true});addEventListener("hashchange",()=>setTimeout(fbUpd,50));
 $("caseLinks").innerHTML=cases.filter(c=>!c.hidden).map(c=>`<a href="#${c.id}"><small>${esc(c.tag)}</small><b>${esc(c.title)}</b></a>`).join("");
 
 /* The Advantage: bespoke case study, built from Celine's mock-up */
