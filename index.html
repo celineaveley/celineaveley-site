@@ -1252,12 +1252,13 @@ $("allRevs").innerHTML=all.map(rv).join("");
 /* router with its own history, so Back always works */
 const pages=[...document.querySelectorAll("main>section[data-page]")];
 const known=new Set(pages.map(p=>p.dataset.page));
-const trail=[];let goingBack=false;
+const trail=[],ys=[];let goingBack=false,lastY=0,restoreY=null;
+addEventListener("scroll",()=>{lastY=scrollY},{passive:true});
 const anchors=new Set(["results"]);
 const route=()=>{const x=location.hash.slice(1);return known.has(x)?x:"home"};
 const show=()=>{
  const name=route();
- if(goingBack){goingBack=false}else if(trail[trail.length-1]!==name){trail.push(name)}
+ if(goingBack){goingBack=false;restoreY=ys[trail.length-1]??0}else if(trail[trail.length-1]!==name){ys[trail.length-1]=lastY;trail.push(name);ys[trail.length-1]=0;restoreY=null}
  pages.forEach(p=>p.classList.toggle("on",p.dataset.page===name));
  const hx=location.hash.slice(1);
  document.querySelectorAll(".menu a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+(anchors.has(hx)?hx:name)));
@@ -1265,7 +1266,7 @@ const show=()=>{
  document.title=name==="home"?"Celine Aveley · Social media manager and creative strategist, Melbourne":t+" · Celine Aveley";
  const pg=document.querySelector(`[data-page="${name}"]`),md=document.querySelector('meta[name="description"]');
  md.content=name==="home"?"Melbourne-based creative partner helping busy founders and businesses stay visible, consistent and relevant online. Social media management, creative strategy and ad creative.":(pg?.querySelector(".lede,.adv-id p")?.textContent.trim()||md.content);
- if(anchors.has(hx)){requestAnimationFrame(()=>$(hx).scrollIntoView())}else{window.scrollTo(0,0)}
+ if(restoreY!=null){const y=restoreY;restoreY=null;document.documentElement.style.scrollBehavior="auto";requestAnimationFrame(()=>{window.scrollTo(0,y);lastY=y;requestAnimationFrame(()=>document.documentElement.style.scrollBehavior="")})}else if(anchors.has(hx)){requestAnimationFrame(()=>$(hx).scrollIntoView())}else{document.documentElement.style.scrollBehavior="auto";window.scrollTo(0,0);document.documentElement.style.scrollBehavior=""}
 };
 addEventListener("hashchange",show);show();
 document.addEventListener("click",e=>{
@@ -1273,7 +1274,7 @@ document.addEventListener("click",e=>{
  trail.pop();
  if(!trail.length)trail.push("home");
  const prev=trail[trail.length-1];
- if(route()===prev){show();return}
+ if(route()===prev){goingBack=true;show();return}
  goingBack=true;location.hash=prev;
 });
 
