@@ -560,6 +560,28 @@ form.enq textarea{min-height:120px;resize:vertical}
  .ways .card .arr{width:26px;height:26px;top:8px;right:8px;font-size:12px}
  .ways .card .btn{min-height:32px;font-size:9.5px;padding:0 10px}
 }
+
+/* pick a card: playing-card deck */
+.dhint{text-align:center;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#5b1a3f99;margin:-18px 0 34px}.dhint .mob{display:none}
+.deck{display:flex;justify-content:center;align-items:flex-end;max-width:1100px;margin:0 auto;padding:20px 0 40px}
+.pc{position:relative;flex:0 0 clamp(200px,21vw,270px);aspect-ratio:5/7;background:#3e1219;border-radius:20px;text-decoration:none;color:#f6c6d4;box-shadow:0 24px 40px -24px #2b1420cc;display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;transform:translateY(var(--y)) rotate(var(--r));margin:0 -14px;z-index:var(--z)}
+.pc:nth-child(1){--r:-9deg;--y:22px;--z:1}.pc:nth-child(2){--r:-3deg;--y:4px;--z:2}.pc:nth-child(3){--r:3deg;--y:4px;--z:3}.pc:nth-child(4){--r:9deg;--y:22px;--z:4}
+.pc .ix{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1}
+.pc .ix b{font:400 34px/1 var(--serif)}.pc .ix i{font-style:normal;font-size:20px;margin-top:4px}
+.pc .tl{top:20px;left:22px}.pc .br{bottom:20px;right:22px;transform:rotate(180deg)}
+.pc .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16%}
+.pc .dc{width:96px;height:77px;margin-bottom:14px}
+.pc h3{display:flex;flex-direction:column;margin:0}
+.pc .t{font:300 27px/1.05 var(--serif);color:#fff2f5}
+.pc .e{font:300 italic 18px/1.2 var(--serif);color:#f6c6d4;margin-top:6px}
+.pc .v{position:absolute;left:0;right:0;bottom:58px;text-align:center;font:600 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#fff2f5;opacity:0;transform:translateY(6px);transition:.35s}
+.pc .v span{border-bottom:1px solid #f6c6d4;padding-bottom:5px}
+.pc:hover,.pc:focus-visible{transform:translateY(-26px) rotate(0deg) scale(1.05);z-index:9;box-shadow:0 40px 60px -26px #2b1420}
+.pc:hover .v,.pc:focus-visible .v{opacity:1;transform:none}
+@media(max-width:640px){.dhint{margin:0 0 28px}.dhint .dsk{display:none}.dhint .mob{display:inline}
+ .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0}.pc{margin:0;transform:rotate(var(--r2,0deg));border-radius:15px}
+ .pc:nth-child(1){--r2:-1.5deg}.pc:nth-child(2){--r2:1.5deg}.pc:nth-child(3){--r2:1deg}.pc:nth-child(4){--r2:-1deg}
+ .pc .tl{top:12px;left:13px}.pc .br{bottom:12px;right:13px}.pc .ix b{font-size:22px}.pc .ix i{font-size:14px}.pc .dc{width:62px;height:50px;margin-bottom:8px}.pc .t{font-size:19px}.pc .e{font-size:14px}.pc .v{opacity:1;transform:none;bottom:34px;font-size:8.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* rails + placeholders */
 .arail{overflow-x:auto;scrollbar-width:none;padding:6px 0 10px;-webkit-overflow-scrolling:touch;outline:0}
