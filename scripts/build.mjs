@@ -144,7 +144,7 @@ Celine Aveley is a creative strategist, creative director and social media manag
 - ${L("reviews")}
 - ${L("contact")}
 - LinkedIn: https://www.linkedin.com/in/celineaveleyteoh/
-- AI education on TikTok: https://www.tiktok.com/@shedesignsai
+- AI education on TikTok: https://www.tiktok.com/@celineaveley
 `);
 
 for (const [p, t, w] of written) console.log(`${p.padEnd(30)} ${String(w).padStart(5)} words  ${t}`);
