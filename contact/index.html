@@ -554,10 +554,12 @@ form.enq textarea{min-height:120px;resize:vertical}
  .imsg{width:72%}
  .bar{grid-template-columns:auto 1fr;gap:0 6px;padding:6px 12px}.right{display:none}.bar>nav{grid-column:2;grid-row:1}.logo{font-size:17px}
  .menu{justify-content:flex-end;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{font-size:14px;padding:0 6px;min-height:40px}
- .ways .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px;margin-inline:-16px;padding:12px 16px 20px;scroll-padding-inline:16px}
- .ways .cards::-webkit-scrollbar{display:none}
- .ways .card{flex:0 0 74%;scroll-snap-align:center;min-height:300px}
- .carr{display:flex;justify-content:center;margin-top:8px}.carr button{border-color:#5b1a3f66;color:var(--wine)}
+ .ways .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .ways .card{min-height:0;padding:22px 10px 18px;gap:10px;border-radius:18px}
+ .ways .card .ic{width:54px;height:54px}
+ .ways .card h3{font-size:19px}
+ .ways .card .arr{width:26px;height:26px;top:8px;right:8px;font-size:12px}
+ .ways .card .btn{min-height:32px;font-size:9.5px;padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* rails + placeholders */
@@ -841,7 +843,6 @@ form.enq textarea{min-height:120px;resize:vertical}
     <div class="wrap">
       <h2><svg class="sp" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 2c2 13 8 19 23 23-15 4-21 10-23 23-2-13-8-19-23-23C17 21 23 15 25 2z" fill="#ff4f8b"/></svg>pick a card, any card<svg class="sp b" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 2c2 13 8 19 23 23-15 4-21 10-23 23-2-13-8-19-23-23C17 21 23 15 25 2z" fill="#5b1a3f"/></svg></h2>
       <div class="cards" id="cards"></div>
-      <div class="arrows carr"><button type="button" id="cprev" aria-label="Previous card">←</button><button type="button" id="cnext" aria-label="Next card">→</button></div>
     </div>
   </div>
   <div class="band wine" id="results">
@@ -1044,7 +1045,6 @@ const ways=[
 ];
 const card=w=>`<a class="card${w.w?" wav":""}" href="${w.h}"${w.x?' target="_blank" rel="noopener"':""} style="--c:${w.c}"><span class="arr" aria-hidden="true">↗</span>${icon[w.i]}<h3>${esc(w.t)}${w.e?`<em>${esc(w.e)}</em>`:""}</h3><span class="btn">Click me ↗</span></a>`;
 $("cards").innerHTML=$("cards2").innerHTML=ways.map(card).join("");
-{const cs=$("cards"),st=()=>(cs.firstElementChild?.offsetWidth||260)+14;$("cprev").addEventListener("click",()=>cs.scrollBy({left:-st(),behavior:"smooth"}));$("cnext").addEventListener("click",()=>cs.scrollBy({left:st(),behavior:"smooth"}))}
 
 /* case studies */
 const cases=[
