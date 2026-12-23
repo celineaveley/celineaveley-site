@@ -2,3 +2,9 @@
 wrangler.jsonc
 .assetsignore
 README.md
+src
+scripts
+node_modules
+package.json
+package-lock.json
+.github
