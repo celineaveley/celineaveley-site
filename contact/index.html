@@ -207,7 +207,7 @@ main>section[data-page].on{display:block;animation:fade .35s ease}
 @media(hover:none){.rc{cursor:pointer}.cur{display:none}}
 
 /* ways to work */
-.ways{background:#ffd6e4}
+.ways{background:#fff8f0}
 .ways h2{text-align:center;font-family:var(--script);font-size:clamp(28px,3.4vw,44px);margin-bottom:10px;color:var(--wine);display:flex;justify-content:center;align-items:center;gap:14px}
 .ways .sp{width:30px;flex:none;animation:tw 2.4s ease-in-out infinite}.ways .sp.b{width:22px;animation-delay:1.2s}
 .ways .sub{text-align:center;color:var(--mute);margin-bottom:40px}
@@ -1037,10 +1037,10 @@ const icon={
  ugc:`<svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="40" r="28" fill="none" stroke="#fff" stroke-width="9"/><circle cx="44" cy="40" r="32.5" fill="none" stroke="#2b1420" stroke-width="2"/><circle cx="44" cy="40" r="23.5" fill="none" stroke="#2b1420" stroke-width="2"/><rect x="34" y="24" width="20" height="34" rx="4" fill="#ff4f8b" stroke="#2b1420" stroke-width="2.5"/><circle cx="44" cy="31" r="2.5" fill="#2b1420"/><path d="M44 68v14M34 82h20" stroke="#2b1420" stroke-width="2.5" stroke-linecap="round"/></svg>`
 };
 const ways=[
- {h:"https://k4yceline.my.canva.site",c:"#fff8f0",i:"ugc",t:"UGC",e:"portfolio",p:"Short-form video for brands, filmed, scripted and edited by me. Opens my UGC portfolio.",x:1},
- {h:"#creative-strategy",c:"#fff8f0",i:"cd",t:"Creative",e:"strategy & direction",w:1,p:"Concepts, hooks, scripts, shoot briefs and direction for ads and founder video."},
- {h:"#design",c:"#fff8f0",i:"ds",t:"Ad creative",e:"& design",p:"Static ads, carousels and brand design."},
- {h:"#social-media-management",c:"#fff8f0",i:"smm",t:"Social media",e:"management",p:"Your socials, run end to end: strategy, calendar, content, posting and reporting.",w:1}
+ {h:"https://k4yceline.my.canva.site",c:"#ffffff",i:"ugc",t:"UGC",e:"portfolio",p:"Short-form video for brands, filmed, scripted and edited by me. Opens my UGC portfolio.",x:1},
+ {h:"#creative-strategy",c:"#ffffff",i:"cd",t:"Creative",e:"strategy & direction",w:1,p:"Concepts, hooks, scripts, shoot briefs and direction for ads and founder video."},
+ {h:"#design",c:"#ffffff",i:"ds",t:"Ad creative",e:"& design",p:"Static ads, carousels and brand design."},
+ {h:"#social-media-management",c:"#ffffff",i:"smm",t:"Social media",e:"management",p:"Your socials, run end to end: strategy, calendar, content, posting and reporting.",w:1}
 ];
 const card=w=>`<a class="card${w.w?" wav":""}" href="${w.h}"${w.x?' target="_blank" rel="noopener"':""} style="--c:${w.c}"><span class="arr" aria-hidden="true">↗</span>${icon[w.i]}<h3>${esc(w.t)}${w.e?`<em>${esc(w.e)}</em>`:""}</h3><span class="btn">Click me ↗</span></a>`;
 $("cards").innerHTML=$("cards2").innerHTML=ways.map(card).join("");
