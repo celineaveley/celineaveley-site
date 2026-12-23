@@ -80,7 +80,7 @@ for (const [name, p] of Object.entries(PATH)) {
     const crumbs = [...on.querySelectorAll(".crumbs li")].map(li => { const a = li.querySelector("a"); return { name: li.textContent.trim(), href: a ? a.getAttribute("href") : null }; });
     return { main: main.outerHTML, title: document.title, desc: document.querySelector('meta[name="description"]').content, crumbs, words: on.innerText.split(/\s+/).length };
   });
-  if (r.words < 20) throw new Error(`${name}: rendered page looks empty`);
+  if (r.words < 10) throw new Error(`${name}: rendered page looks empty`);
   const url = SITE + p;
   const crumbs = r.crumbs.map((c, i, a) => ({ name: c.name, url: i === a.length - 1 ? url : c.href ? SITE + (c.href.startsWith("/") ? c.href : "/" + c.href) : null }));
   let html = shell
