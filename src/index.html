@@ -708,9 +708,8 @@ form.enq textarea{min-height:120px;resize:vertical}
 @media(max-width:900px){.tlg-v{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(240px,56vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.tlg-v .rv{scroll-snap-align:start}}
 .aihd{padding-top:clamp(28px,4vw,48px);padding-bottom:0}
 .aihd .topb{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,68px)}.aihd .crumbs{margin:0}
-.aihd-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,60px);align-items:end;padding-bottom:clamp(36px,4.5vw,60px);border-bottom:2px solid var(--ink)}
+.aihd-t{padding-bottom:clamp(36px,4.5vw,60px);border-bottom:2px solid var(--ink)}
 .aihd h1{font:300 clamp(46px,7vw,100px)/1 var(--serif);letter-spacing:-.025em}
-.aihd-t p{font-size:clamp(17px,1.4vw,19px);line-height:1.5;margin:0}
 .certs{padding-top:clamp(32px,3.6vw,48px)}.certs h2{font-size:clamp(32px,3.3vw,46px)}
 .certg{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #2b142030}
 .cert{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1.1fr) auto;gap:clamp(18px,2.6vw,36px);align-items:center;padding:20px 0;border-bottom:1px solid #2b142030}
@@ -718,7 +717,7 @@ form.enq textarea{min-height:120px;resize:vertical}
 .cert h3{font:300 clamp(24px,2.2vw,32px)/1.12 var(--serif)}
 .cert p{margin:0;font-size:16px;line-height:1.5;color:var(--mute)}
 .cert a{font-weight:600;white-space:nowrap;padding:12px 0}
-@media(max-width:800px){.aihd-t{grid-template-columns:minmax(0,1fr)}.cert{grid-template-columns:104px minmax(0,1fr);gap:8px 16px;align-items:start}.cert img{grid-row:1/span 3}.cert a{justify-self:start;padding:6px 0}}
+@media(max-width:800px){.cert{grid-template-columns:104px minmax(0,1fr);gap:8px 16px;align-items:start}.cert img{grid-row:1/span 3}.cert a{justify-self:start;padding:6px 0}}
 .advlogo.wide{height:72px}
 .cd-sub{text-align:center;color:#fff8f0b3;margin:-8px auto 34px;max-width:46ch}
 .cd-sec{text-align:center;margin-top:clamp(120px,12vw,170px)}.cd-sec .cd-logo{display:block;margin:0 auto 18px;filter:brightness(0) invert(1)}
@@ -1088,7 +1087,6 @@ const cases=[
   result:"Followers up 30%, monthly engagement four times higher, and a clear, branded front door for GP owners.",
   watch:1,next:"the-advantage"},
  {id:"ai-workflows",c:"#151314",bg:"#e6d6f7",fg:"#2b1420",tag:"AI engineer",title:"AI workflows",h1:"AI engineer with a marketing brain.",img:"work/rc-ai.jpg",pos:"50% 50%",clean:1,
-  blurb:"I build AI agents and automations that handle the busywork, so marketing teams can get on with the good stuff.",
   nums:[["6","AI projects"],["TikTok","AI education"]],
   projects:[
    ["Live · this website","AI-assisted website development","This website took a creative concept from design to a working, custom portfolio, combining my creative direction with AI-assisted development, GitHub version control, Cloudflare deployment and search optimisation.","AI-assisted development · Creative direction · GitHub · Search optimisation"],
@@ -1099,8 +1097,8 @@ const cases=[
    ["Concept","AI systems for service businesses","Exploring practical AI marketing and operational systems for service businesses, including lead management, client reactivation and repeatable marketing processes.","AI marketing strategy · Process design · Automation · Customer journey mapping"]],
   /* Claude Academy badges, newest first. To add one: [course, one-line summary, image, verify link] */
   certs:[
-   ["Building effective human-agent teams (beta)","How to bring AI agents into a team, with clear roles, shared goals and the right access to information.","work/cert-human-agent-teams.jpg","https://academy.claude.com/verify/66e7c22e9d2dc5e025fe06b39339dbdb"],
-   ["Claude Code in action","How to build AI workflows that run reliably, with reusable skills, scheduled automations and checks on the AI's work.","work/cert-claude-code-in-action.jpg","https://academy.claude.com/verify/7a014f7cffa3b6fbcc9830ac2b0059e5"]],
+   ["Building effective human-agent teams (beta)","Trained in setting up AI agents that work alongside real teams.","work/cert-human-agent-teams.jpg","https://academy.claude.com/verify/66e7c22e9d2dc5e025fe06b39339dbdb"],
+   ["Claude Code in action","Trained in building AI workflows and automations that run reliably.","work/cert-claude-code-in-action.jpg","https://academy.claude.com/verify/7a014f7cffa3b6fbcc9830ac2b0059e5"]],
   tiktok:1,github:1,next:"accrue"}
 ];
 const flowSvg=`<svg class="flow" viewBox="0 0 300 440" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b1420"/><stop offset="1" stop-color="#151314"/></linearGradient></defs><rect width="300" height="440" fill="url(#fg)"/><g fill="none" stroke="#ffd95a" stroke-width="1.2" opacity=".7"><path d="M70 130C70 180 150 160 150 210M230 130c0 50-80 30-80 80M150 250v50M150 300c0 30-60 30-60 60M150 300c0 30 60 30 60 60"/></g><g font-family="Archivo,sans-serif" font-size="11" fill="#fff8f0"><rect x="22" y="104" width="96" height="28" rx="14" fill="#5b1a3f"/><text x="70" y="122" text-anchor="middle">Research</text><rect x="182" y="104" width="96" height="28" rx="14" fill="#5b1a3f"/><text x="230" y="122" text-anchor="middle">Brand voice</text><rect x="95" y="212" width="110" height="38" rx="19" fill="#ffd95a"/><text x="150" y="235" text-anchor="middle" fill="#2b1420" font-weight="700">Claude</text><rect x="42" y="360" width="96" height="28" rx="14" fill="none" stroke="#fff8f0"/><text x="90" y="378" text-anchor="middle">Captions</text><rect x="162" y="360" width="96" height="28" rx="14" fill="none" stroke="#fff8f0"/><text x="210" y="378" text-anchor="middle">Edits</text></g></svg>`;
@@ -1124,7 +1122,7 @@ const fig=([t,src,v])=>`<figure><img src="${src}" alt="${esc(t)}" loading="lazy"
 const feed=([h,t,src,before])=>`<figure class="feed${before?" before":""}"><div class="scrn" tabindex="0" aria-label="${esc(h)} feed, scrollable"><img src="${src}" alt="${esc(h)}: ${esc(t)}" loading="lazy"></div><figcaption><b>${esc(h)}</b>${esc(t)}</figcaption></figure>`;
 const igPol=(n,img,cls,lab)=>`<figure class="pol ${cls}"><figcaption class="scr">${lab}</figcaption><div class="igh"><img src="logos/advantage.png" alt=""><span><b>youradvantage</b>${n} followers</span></div><img class="grid" src="${img}" alt="The Advantage Instagram feed, ${lab}" loading="lazy"></figure>`;
 $("cases").outerHTML=cases.map(c=>{const nx=cases.find(x=>x.id===c.next);if(c.custom)return ({adv:advPage,acc:accPage,smc:smcPage,tlg:tlgPage})[c.custom](nx);return `<section data-page="${c.id}">
- ${c.clean?`<div class="band aihd"><div class="wrap"><div class="topb"><button class="back" type="button" data-back>← Back</button><ol class="crumbs"><li><a href="#home">Home</a></li><li><a href="#results">Results</a></li><li>${esc(c.title)}</li></ol></div><div class="aihd-t"><h1>${c.h1}</h1><p class="lede">${esc(c.blurb)}</p></div></div></div>`:`<div class="cshero" style="--c:${c.c}">
+ ${c.clean?`<div class="band aihd"><div class="wrap"><div class="topb"><button class="back" type="button" data-back>← Back</button><ol class="crumbs"><li><a href="#home">Home</a></li><li><a href="#results">Results</a></li><li>${esc(c.title)}</li></ol></div><div class="aihd-t"><h1>${c.h1}</h1></div></div></div>`:`<div class="cshero" style="--c:${c.c}">
   <div class="topb"><button class="back" type="button" data-back>← Back</button><ol class="crumbs"><li><a href="#home">Home</a></li><li><a href="#results">Results</a></li><li>${esc(c.title)}</li></ol></div>
   <div class="in2"><div>${c.logo?`<img src="${c.logo}" alt="" width="64" height="64" style="display:block;margin-bottom:22px;border-radius:50%;background:#fff;padding:8px">`:""}<p class="cap" style="opacity:.85;margin-bottom:12px">${esc(c.tag)}</p><h1>${c.h1||esc(c.title)}</h1><p class="lede">${esc(c.blurb)}</p>
   ${c.noKpis?"":`<div class="kpis">${c.kpis.map(([b,t])=>`<div><b${c.kpiSm?' class="sm"':""}>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>`}</div>
